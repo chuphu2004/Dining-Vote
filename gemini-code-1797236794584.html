@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theme Mẫu Step 3/4 — Bản Đồ Giáng Sinh 2.5D</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1b4d3e 0%, #143d29 45%, #5c1418 100%);
+    }
+    /* Nền mô phỏng bản đồ nghiêng 2.5D tông tuyết Giáng sinh (khi code thật sẽ thay bằng Mapbox GL JS) */
+    .snow-map-bg {
+      background-color: #e6eef4;
+      background-image:
+        linear-gradient(30deg, transparent 46%, #ffffff 46%, #ffffff 54%, transparent 54%),
+        linear-gradient(-35deg, transparent 47%, #ffffff 47%, #ffffff 53%, transparent 53%),
+        radial-gradient(circle at 80% 35%, #bae6fd 0%, #bae6fd 14%, transparent 15%);
+    }
+    .callout-pill {
+      background: rgba(255, 253, 249, 0.96);
+      border: 1.5px solid #d4af37;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .cta-gold-red {
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-stone-800">
+
+  <div class="w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-amber-400/40 bg-[#FDFBF7] flex flex-col">
+    
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-[#143D29] via-[#5c191e] to-[#8B1E24] p-4 text-white">
+      <div class="flex justify-between items-center text-xs text-amber-200 mb-1.5">
+        <a href="#" class="hover:underline">← Chọn lại món</a>
+        <span class="font-bold">Bước 3/4: Chọn địa điểm (75%)</span>
+      </div>
+      <div class="w-full h-2 bg-black/30 rounded-full overflow-hidden">
+        <div class="w-3/4 h-full bg-gradient-to-r from-amber-300 to-yellow-500 rounded-full"></div>
+      </div>
+      <p class="text-[11px] text-amber-100/90 mt-1.5 text-center">
+        Chạm vào điểm quán hoặc cụm Vincom để xem đánh giá & chốt lựa chọn
+      </p>
+    </div>
+
+    <!-- Khu vực Bản đồ 2.5D Giáng Sinh -->
+    <div class="relative h-[430px] snow-map-bg overflow-hidden border-b-2 border-amber-300">
+      
+      <!-- Nhãn tên đường thật kiểu bản đồ -->
+      <span class="absolute top-6 left-6 text-[10px] font-bold tracking-wider text-slate-500 uppercase -rotate-12">Đường Đại Cồ Việt</span>
+      <span class="absolute top-28 right-5 text-[10px] font-bold tracking-wider text-slate-500 uppercase rotate-45">Phố Bạch Mai</span>
+      <span class="absolute bottom-14 left-8 text-[10px] font-bold tracking-wider text-slate-500 uppercase rotate-12">Tạ Quang Bửu</span>
+
+      <!-- Pin 1: Quán Nướng phố lẻ (chấm nhỏ + box tên quán nối ra) -->
+      <div class="absolute top-12 left-8 flex items-center gap-1.5 cursor-pointer opacity-80 hover:opacity-100">
+        <span class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow ring-2 ring-amber-400"></span>
+        <span class="callout-pill px-2.5 py-1 rounded-lg text-xs font-bold text-stone-800">Nướng Nhắng 🥩</span>
+      </div>
+
+      <!-- Pin 2: Cụm gộp nhiều nhà hàng tại Vincom Bà Triệu -->
+      <div class="absolute top-16 right-4 flex items-center gap-1.5 cursor-pointer">
+        <span class="w-6 h-6 rounded-full bg-emerald-800 text-white text-xs flex items-center justify-center border-2 border-amber-300 shadow-lg">🎁</span>
+        <span class="bg-emerald-900 text-amber-200 border border-amber-400 px-2.5 py-1 rounded-lg text-xs font-extrabold shadow">
+          Cụm Vincom Bà Triệu (4 quán) ▾
+        </span>
+      </div>
+
+      <!-- Pin 3: Quán đang được chạm/hover (Phóng to + Popup chi tiết) -->
+      <div class="absolute top-32 left-6 right-6 z-20">
+        <!-- Thẻ chi tiết quán bật lên -->
+        <div class="bg-[#FFFDF9] rounded-2xl border-2 border-red-600 shadow-2xl p-3.5 relative">
+          <div class="flex gap-3">
+            <div class="w-16 h-16 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-3xl shrink-0">
+              🍲
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <h3 class="font-black text-sm text-red-900 truncate">Lẩu Thái MQ 🎄</h3>
+                <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold shrink-0">Lẩu</span>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs mt-0.5">
+                <span class="px-1.5 py-0.2 bg-amber-400 text-stone-900 font-extrabold rounded">4.8 ★</span>
+                <span class="text-stone-500">(220 đánh giá)</span>
+              </div>
+              <p class="text-[11px] font-bold text-emerald-800 mt-0.5">~160k - 220k/người</p>
+              <p class="text-[10px] text-stone-500 truncate">📍 18 Tạ Quang Bửu, Bách Khoa</p>
+            </div>
+          </div>
+
+          <p class="text-[11px] italic text-stone-600 bg-amber-50/80 rounded-lg px-2.5 py-1.5 mt-2 border border-amber-200/70">
+            “Nước lẩu chua cay đậm đà, ngồi nhóm đông cực ấm cúng”
+          </p>
+
+          <!-- 2 Nút chọn Quán Chính / Option Phụ -->
+          <div class="grid grid-cols-2 gap-2 mt-2.5">
+            <button class="py-1.5 px-2 rounded-lg bg-red-600 text-white text-xs font-extrabold shadow">
+              ⭐ Quán Chính (#1)
+            </button>
+            <button class="py-1.5 px-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 text-xs font-bold">
+              ➕ Option Phụ
+            </button>
+          </div>
+        </div>
+
+        <!-- Chấm pin phát sáng bên dưới popup -->
+        <div class="flex justify-center mt-1.5">
+          <span class="w-5 h-5 rounded-full bg-red-600 border-2 border-white shadow-lg ring-4 ring-amber-400/70"></span>
+        </div>
+      </div>
+
+      <!-- Pin 4: Quán phố lẻ khác ở dưới -->
+      <div class="absolute bottom-4 right-8 flex items-center gap-1.5 cursor-pointer">
+        <span class="w-4 h-4 rounded-full bg-red-600 border-2 border-white shadow ring-2 ring-amber-400"></span>
+        <span class="callout-pill px-2.5 py-1 rounded-lg text-xs font-bold text-stone-800">Bò Nhúng Dấm 555 🍲</span>
+      </div>
+    </div>
+
+    <!-- Thanh trạng thái lựa chọn & Nút tiếp tục -->
+    <div class="p-4 bg-[#FDFBF7]">
+      <div class="flex justify-between items-center text-xs bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 mb-3">
+        <span class="font-bold text-red-900">⭐ Chính: Lẩu Thái MQ</span>
+        <span class="font-bold text-emerald-800">📌 Phụ: 2/2 quán ✓</span>
+      </div>
+      <button class="w-full py-3 rounded-xl cta-gold-red text-white font-extrabold text-sm tracking-wide cursor-pointer">
+        CHỐT ĐỊA ĐIỂM NÀY 📍
+      </button>
+    </div>
+  </div>
+</body>
+</html>

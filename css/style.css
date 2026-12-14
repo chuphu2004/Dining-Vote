@@ -1,0 +1,150 @@
+/* Chốt Kèo Giáng Sinh — theme follows the gemini-code-*.html mockups. */
+
+body { background: radial-gradient(circle at top, #1b4d3e 0%, #143d29 45%, #5c1418 100%) fixed; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ---------- Frame & steps ---------- */
+#app[data-step="1"] { background: linear-gradient(to bottom, #143D29, #2b1d1d, #8B1E24); }
+#app[data-step="2"], #app[data-step="3"] { background: #FDFBF7; }
+#app[data-step="4"] { background: linear-gradient(to bottom, #143D29, #3a181b, #8B1E24); }
+.step { flex: 1; }
+.step-map:not([hidden]) { display: flex; flex-direction: column; }
+.band { background: linear-gradient(to right, #143D29, #5c191e, #8B1E24); padding: 1rem 1.25rem; color: #fff; }
+.progress { width: 100%; height: .5rem; background: rgba(0,0,0,.3); border-radius: 9999px; overflow: hidden; }
+.progress > div { height: 100%; border-radius: 9999px; background: linear-gradient(to right, #fcd34d, #eab308); }
+.back-btn { min-height: 44px; padding: 0 .5rem 0 0; color: #fde68a; font-size: 12px; font-weight: 600; background: none; border: 0; cursor: pointer; }
+.back-btn:hover { text-decoration: underline; }
+.step-enter { animation: stepIn .25s ease-out; }
+@keyframes stepIn { from { opacity: 0; transform: translateX(var(--dx, 16px)); } to { opacity: 1; transform: none; } }
+
+/* ---------- Mockup components ---------- */
+.festive-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #fdf6ec 100%);
+  border: 2px solid #d4af37;
+  box-shadow: 0 20px 45px rgba(0,0,0,.45), inset 0 0 0 4px rgba(212,175,55,.15);
+}
+.wishlist-card { background: #FFFDF9; border: 2px solid #d4af37; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.callout-pill { background: rgba(255,253,249,.96); border: 1.5px solid #d4af37; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.cta-gold-red {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.18) 0, rgba(255,255,255,0) 50%), linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  border: 2px solid #f59e0b;
+  box-shadow: 0 10px 25px rgba(185,28,28,.45);
+  cursor: pointer;
+}
+.cta-gold-red:not(:disabled):hover { filter: brightness(1.1); }
+.cta-gold-red:disabled { opacity: .5; box-shadow: none; cursor: not-allowed; }
+.cta-gold-red.is-sent { opacity: 1; cursor: default; background-image: linear-gradient(135deg, #047857 0%, #065f46 100%); }
+.res-btn {
+  min-height: 44px; padding: .5rem; border-radius: .75rem; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: 1px solid rgba(251,191,36,.6); background: rgba(255,255,255,.1); color: #fef3c7;
+}
+.res-btn:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+.res-btn:disabled { opacity: .5; cursor: not-allowed; }
+.gift-float { animation: floatGift 3s ease-in-out infinite; }
+@keyframes floatGift { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+.spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Step 2 food cards: wrapper = candy-cane border when pressed */
+.food-card {
+  display: block; padding: 4px; border-radius: 1rem; background: #e7e5e4; text-align: center; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.08); transition: transform .2s, box-shadow .2s;
+}
+.food-card .food-inner { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; background: #fff; border-radius: .75rem; padding: 1rem; }
+.food-card .food-title { color: #292524; }
+.food-card:not([aria-pressed="true"]):hover { background: #fbbf24; }
+.food-card[aria-pressed="true"] {
+  background: repeating-linear-gradient(45deg, #dc2626 0, #dc2626 8px, #f59e0b 8px, #f59e0b 16px, #fff7ed 16px, #fff7ed 24px);
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 14px 28px rgba(220,38,38,.35);
+}
+.food-card[aria-pressed="true"] .food-inner { background: #FFF9F0; }
+.food-card[aria-pressed="true"] .food-title { color: #7f1d1d; }
+.chosen-badge {
+  display: none; position: absolute; top: -.5rem; right: -.25rem; background: #dc2626; color: #fff;
+  font-size: 11px; font-weight: 800; padding: .125rem .625rem; border-radius: 9999px; box-shadow: 0 2px 6px rgba(0,0,0,.25);
+}
+.food-card[aria-pressed="true"] .chosen-badge { display: block; }
+
+/* ---------- Map area ---------- */
+.map-area { position: relative; flex: 1; min-height: 340px; overflow: hidden; border-bottom: 2px solid #fcd34d; background: #e6eef4; }
+@media (min-width: 640px) { .map-area { flex: none; height: 430px; } }
+.map-canvas { position: absolute; inset: 0; }
+.map-tools { position: absolute; top: 8px; left: 8px; z-index: 25; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 56px); }
+.map-btn { min-height: 44px; padding: 0 .75rem; border-radius: .75rem; font-size: 12px; font-weight: 700; color: #292524; cursor: pointer; }
+.map-btn[aria-expanded="true"] { background: #fef3c7; }
+
+/* Markers: Mapbox owns `transform` on the root, so every effect lives on the inner .pin.
+   .pin is the dot (centered on the coordinate); map.js layoutLabels() places the label around it. */
+.pin-root { z-index: 1; }
+.pin-root.is-top { z-index: 10; }
+.pin {
+  position: relative; display: block; width: 16px; height: 16px; padding: 0; background: none; border: 0;
+  cursor: pointer; transition: opacity .2s;
+}
+.pin::before { content: ''; position: absolute; inset: -14px; } /* 44px touch target around the dot */
+.pin-dot { position: absolute; inset: 0; transition: transform .2s; border-radius: 50%; background: #dc2626; border: 2px solid #fff; box-shadow: 0 0 0 2px #fbbf24, 0 1px 4px rgba(0,0,0,.3); }
+.pin-label { position: absolute; top: 50%; left: calc(100% + 6px); transform: translateY(-50%); padding: .25rem .625rem; border-radius: .5rem; font-size: 12px; font-weight: 700; color: #292524; white-space: nowrap; }
+.pin-cluster { width: 24px; height: 24px; }
+.pin-cluster .pin-dot { display: flex; align-items: center; justify-content: center; background: #065f46; border: 2px solid #fcd34d; box-shadow: 0 2px 6px rgba(0,0,0,.35); font-size: 12px; line-height: 1; }
+.pin-cluster .pin-label { background: #064e3b; color: #fde68a; border: 1px solid #fbbf24; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+.pin-badge { position: absolute; left: -10px; top: -10px; padding: 0 3px; border-radius: 9999px; background: #fff; border: 1px solid #d4af37; font-size: 11px; line-height: 16px; color: #7f1d1d; font-weight: 800; }
+.pin-badge:empty { display: none; }
+.pin.is-dim { opacity: .75; }
+/* Only the dot scales, so labels keep a predictable footprint for layoutLabels(). */
+.pin.is-match .pin-dot { transform: scale(1.25); box-shadow: 0 0 0 3px #fbbf24, 0 0 14px 6px rgba(251,191,36,.7); }
+.pin.is-match .pin-label { box-shadow: 0 0 0 2px rgba(251,191,36,.6), 0 4px 12px rgba(0,0,0,.15); }
+.pin.is-active { opacity: 1; }
+.pin.is-active .pin-dot { transform: scale(1.35); }
+.pin.is-primary .pin-label { border-color: #dc2626; }
+
+/* Detail card (docked at the bottom of the map area) */
+.detail-card {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 20; max-height: calc(100% - 16px); overflow: auto;
+  background: #FFFDF9; border: 2px solid #dc2626; border-radius: 1rem; box-shadow: 0 20px 40px rgba(0,0,0,.35); padding: .875rem;
+}
+.detail-card.at-top { top: 60px; bottom: auto; max-height: calc(100% - 68px); } /* below the map tools */
+.detail-close { position: absolute; top: 0; right: 0; width: 44px; height: 44px; background: none; border: 0; font-size: 16px; color: #78716c; cursor: pointer; }
+.thumb { width: 4rem; height: 4rem; flex: none; display: flex; align-items: center; justify-content: center; font-size: 1.875rem; border-radius: .75rem; background: #fef3c7; border: 1px solid #fcd34d; }
+.tag { padding: .125rem .5rem; border-radius: .25rem; background: #fee2e2; color: #b91c1c; font-size: 11px; font-weight: 700; flex: none; }
+.rate { padding: 0 .375rem; background: #fbbf24; color: #1c1917; font-weight: 800; border-radius: .25rem; }
+.quote { font-size: 11px; font-style: italic; color: #57534e; background: rgba(255,251,235,.8); border: 1px solid rgba(253,230,138,.9); border-radius: .5rem; padding: .375rem .625rem; margin-top: .5rem; }
+.act-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .625rem; }
+.act { min-height: 44px; padding: .25rem .5rem; border-radius: .5rem; font-size: 12px; font-weight: 700; cursor: pointer; }
+.act-primary { background: #dc2626; color: #fff; font-weight: 800; border: 1px solid #b91c1c; }
+.act-primary:disabled { background: #991b1b; opacity: .8; cursor: default; }
+.act-backup { background: #fef3c7; color: #78350f; border: 1px solid #fbbf24; }
+.act-backup:hover { background: #fde68a; }
+.act-wide { grid-column: 1 / -1; }
+
+/* Venue rows (cluster sheet, list view, no-token fallback) */
+.venue-list { display: flex; flex-direction: column; gap: .5rem; }
+.venue-row { border: 3px solid #e7e5e4; border-radius: .75rem; background: #fff; padding: .625rem; }
+.venue-row.is-chosen {
+  border-color: transparent; box-shadow: 0 6px 16px rgba(220,38,38,.2);
+  background: linear-gradient(#FFF9F0, #FFF9F0) padding-box, repeating-linear-gradient(45deg, #dc2626 0 8px, #f59e0b 8px 16px, #fff7ed 16px 24px) border-box;
+}
+.state-chip { font-size: 11px; font-weight: 800; padding: .125rem .5rem; border-radius: 9999px; background: #dc2626; color: #fff; flex: none; }
+.state-chip.is-backup { background: #92400e; }
+
+.list-panel { position: absolute; inset: 0; z-index: 15; overflow: auto; background: #FDFBF7; padding: 56px 8px 8px; }
+.list-panel.is-static { padding-top: 8px; }
+.notice { font-size: 12px; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; border-radius: .75rem; padding: .5rem .75rem; margin-bottom: .5rem; }
+
+.sheet { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.4); }
+.sheet-panel { position: relative; max-height: 85%; overflow: auto; background: #FDFBF7; border-top: 2px solid #f59e0b; border-radius: 1rem 1rem 0 0; padding: 1rem .75rem .75rem; }
+.sheet-title { font-size: 16px; font-weight: 900; color: #7f1d1d; padding-right: 44px; margin-bottom: .5rem; }
+
+/* ---------- Snow ---------- */
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+/* ---------- Focus ---------- */
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; box-shadow: 0 0 0 2px #7f1d1d; }
+[tabindex="-1"]:focus { outline: none; box-shadow: none; } /* step headings get focus programmatically, not by the user */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.thumb-sm { width: 2.5rem; height: 2.5rem; font-size: 1.25rem; }

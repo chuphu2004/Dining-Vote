@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143D29">
+  <title>Chốt Kèo Giáng Sinh</title>
+  <meta name="description" content="Bình chọn địa điểm ăn lẩu / nướng cho bữa tiệc Giáng Sinh của cả nhóm.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif'] } } } };
+  </script>
+</head>
+<body class="min-h-[100dvh] flex items-center justify-center sm:p-4 text-stone-800 font-sans">
+  <div id="app" class="app-frame w-full max-w-md flex flex-col min-h-[100dvh] sm:min-h-0 sm:rounded-3xl overflow-hidden sm:shadow-2xl sm:border border-amber-400/40" data-step="1">
+    <main id="stage" class="flex-1 flex flex-col">
+
+      <!-- Step 1: invitation -->
+      <section class="step p-6" data-step="1" aria-labelledby="t1" hidden>
+        <div class="flex justify-between items-center gap-2 text-xs text-amber-200/90 mb-4">
+          <span>❄️ Noel Hội Bạn 2026</span>
+          <span class="px-3 py-1 rounded-full bg-black/30 border border-amber-400/40 font-semibold text-amber-300">Bước 1/4: Mở thiệp mời</span>
+        </div>
+        <div class="text-center mb-6">
+          <h1 id="t1" class="text-3xl font-black tracking-wide text-amber-300 drop-shadow">✨ CHỐT KÈO GIÁNG SINH 🎄</h1>
+          <p class="text-stone-200 text-sm mt-2">Nhập tên để cùng hội bạn chốt món &amp; địa điểm đêm Noel ấm cúng!</p>
+        </div>
+        <div class="festive-card rounded-2xl p-6 text-center relative">
+          <div class="text-6xl mb-3 gift-float select-none" aria-hidden="true">🎁</div>
+          <div class="inline-block px-3 py-0.5 rounded-full bg-red-100 text-red-700 text-xs font-bold mb-4">Thiệp mời tham gia bình chọn</div>
+          <div class="text-left">
+            <label for="name-input" class="block text-sm font-extrabold text-emerald-950 mb-2">Tên / Biệt danh của bạn <span class="text-red-600" aria-hidden="true">*</span></label>
+            <input id="name-input" name="name" type="text" maxlength="40" autocomplete="nickname" enterkeyhint="go" required aria-describedby="name-error" placeholder="VD: Phú, Nam, Hương…"
+              class="w-full px-4 py-3.5 rounded-xl bg-white border-2 border-amber-400/70 focus:border-red-600 text-base font-semibold text-stone-900 shadow-inner">
+            <p id="name-error" class="text-sm font-semibold text-red-700 mt-2" role="alert" hidden>Bạn nhớ nhập tên để mọi người biết ai vote nhé.</p>
+          </div>
+          <div class="flex justify-center gap-2 my-5" aria-hidden="true">
+            <span class="w-7 h-2 rounded-full bg-red-600"></span><span class="w-4 h-2 rounded-full bg-stone-300"></span>
+            <span class="w-4 h-2 rounded-full bg-stone-300"></span><span class="w-4 h-2 rounded-full bg-stone-300"></span>
+          </div>
+          <button id="btn-start" type="button" class="cta-gold-red w-full py-3.5 rounded-xl text-white font-extrabold text-base tracking-wide" disabled>MỞ TIỆC NGAY 🎄</button>
+        </div>
+        <p class="text-center text-xs text-amber-100/80 mt-5">✨ Chỉ mất 1 phút • Tự động đồng bộ kết quả cả nhóm</p>
+      </section>
+
+      <!-- Step 2: food choice -->
+      <section class="step" data-step="2" aria-labelledby="t2" hidden>
+        <div class="band">
+          <div class="flex justify-between items-center gap-2 text-xs text-amber-200 mb-2">
+            <button type="button" class="back-btn" data-back>← Quay lại</button>
+            <span class="font-bold text-right">Bước 2/4: Chọn món ăn</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Tiến độ bình chọn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div style="width:50%"></div></div>
+        </div>
+        <div class="p-6">
+          <div class="text-center mb-5">
+            <span id="greet" class="inline-block px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-xs font-bold text-amber-900 mb-2"></span>
+            <h2 id="t2" class="text-2xl font-black text-red-900">Hôm nay ăn gì nhỉ?</h2>
+            <p class="text-xs text-stone-600 mt-1">Có thể chọn 1 món hoặc <strong>chọn cả 2</strong> đều được</p>
+          </div>
+          <div class="grid grid-cols-2 max-[359px]:grid-cols-1 gap-4 mb-6">
+            <button type="button" class="food-card" data-food="Lẩu" aria-pressed="false">
+              <span class="food-inner">
+                <span class="chosen-badge">✓ Đã chọn</span>
+                <span class="block text-center my-2">
+                  <span class="block text-5xl mb-2" aria-hidden="true">🍲</span>
+                  <span class="food-title block text-lg font-black">Lẩu Nóng</span>
+                  <span class="block text-[11px] text-stone-600 mt-1 leading-snug">Ấm cúng, xì xụp đêm đông</span>
+                </span>
+                <span class="block mt-3 pt-2 border-t border-amber-200 text-center text-xs font-bold text-amber-800">~150k - 250k/người</span>
+              </span>
+            </button>
+            <button type="button" class="food-card" data-food="Nướng" aria-pressed="false">
+              <span class="food-inner">
+                <span class="chosen-badge">✓ Đã chọn</span>
+                <span class="block text-center my-2">
+                  <span class="block text-5xl mb-2" aria-hidden="true">🥩</span>
+                  <span class="food-title block text-lg font-black">Nướng BBQ</span>
+                  <span class="block text-[11px] text-stone-600 mt-1 leading-snug">Xèo xèo thịt nướng ấm áp</span>
+                </span>
+                <span class="block mt-3 pt-2 border-t border-amber-200 text-center text-xs font-bold text-amber-800">~180k - 280k/người</span>
+              </span>
+            </button>
+          </div>
+          <button id="btn-food-next" type="button" class="cta-gold-red w-full py-3.5 rounded-xl text-white font-extrabold text-base tracking-wide" disabled>TIẾP TỤC CHỌN QUÁN ➔</button>
+          <p class="text-center text-[11px] text-stone-600 mt-3">Bước tiếp theo: Bản đồ Giáng sinh khu vực Bách – Kinh – Xây &amp; Vincom 📍</p>
+        </div>
+      </section>
+
+      <!-- Step 3: map + venues -->
+      <section class="step step-map" data-step="3" aria-labelledby="t3" hidden>
+        <div class="band">
+          <div class="flex justify-between items-center gap-2 text-xs text-amber-200 mb-1.5">
+            <button type="button" class="back-btn" data-back>← Chọn lại món</button>
+            <span class="font-bold text-right">Bước 3/4: Chọn địa điểm (75%)</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Tiến độ bình chọn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><div style="width:75%"></div></div>
+          <h2 id="t3" class="sr-only">Chọn địa điểm</h2>
+          <p class="text-[11px] text-amber-100/90 mt-1.5 text-center">Chạm vào điểm quán hoặc cụm Vincom để xem đánh giá &amp; chốt lựa chọn</p>
+        </div>
+        <div id="map-area" class="map-area"></div>
+        <div class="p-4 bg-[#FDFBF7]">
+          <div id="sel-status" class="flex justify-between items-center gap-2 text-xs bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 mb-3" aria-live="polite"></div>
+          <button id="btn-lock" type="button" class="cta-gold-red w-full py-3 rounded-xl text-white font-extrabold text-sm tracking-wide" disabled>CHỐT ĐỊA ĐIỂM NÀY 📍</button>
+        </div>
+      </section>
+
+      <!-- Step 4: confirmation + live results -->
+      <section class="step p-5 text-white" data-step="4" aria-labelledby="t4" hidden>
+        <div class="mb-4">
+          <div class="flex justify-between items-center gap-2 text-xs text-amber-200 mb-1.5">
+            <button type="button" class="back-btn" data-back>← Sửa địa điểm</button>
+            <span class="font-bold text-right">Bước 4/4: Xác nhận &amp; Kết quả (100%)</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Tiến độ bình chọn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div style="width:100%"></div></div>
+        </div>
+
+        <div class="wishlist-card rounded-2xl p-5 text-stone-800 mb-4">
+          <h2 id="t4" class="text-center text-lg font-black text-red-900 mb-3">🎁 TỔNG HỢP VOTE CỦA BẠN</h2>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between gap-3 border-b border-stone-200 pb-2">
+              <span class="text-stone-600">👤 Thành viên:</span><span id="sum-name" class="font-extrabold text-stone-900 text-right break-words min-w-0"></span>
+            </div>
+            <div class="flex justify-between gap-3 border-b border-stone-200 pb-2">
+              <span class="text-stone-600">🍲 Món chọn:</span><span id="sum-food" class="font-extrabold text-red-700 text-right"></span>
+            </div>
+            <div class="border-b border-stone-200 pb-2">
+              <span class="text-stone-600 block text-xs">⭐ Quán Ưu Tiên #1:</span>
+              <span id="sum-primary" class="font-extrabold text-emerald-900"></span>
+            </div>
+            <div>
+              <span class="text-stone-600 block text-xs">📌 Option Dự Phòng (≥2 quán):</span>
+              <ul id="sum-backups" class="text-xs font-bold text-stone-700 mt-1 space-y-1"></ul>
+            </div>
+          </div>
+          <div class="mt-3">
+            <label for="note-input" class="sr-only">Ghi chú thêm</label>
+            <textarea id="note-input" name="note" rows="2" maxlength="300" placeholder="Ghi chú thêm cho cả nhóm (giờ giấc, dị ứng…)"
+              class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-sm focus:border-red-600"></textarea>
+          </div>
+          <p id="submit-error" class="text-sm font-semibold text-red-700 mt-2" role="alert" hidden></p>
+          <button id="btn-submit" type="button" class="cta-gold-red w-full mt-3 py-3.5 rounded-xl text-white font-extrabold text-sm tracking-wide flex items-center justify-center gap-2">
+            <span id="submit-spinner" class="spinner" aria-hidden="true" hidden></span><span id="submit-label">GỬI VOTE NOEL NGAY! 🎁</span>
+          </button>
+        </div>
+
+        <div id="results" class="bg-black/35 backdrop-blur-sm border border-amber-400/40 rounded-2xl p-4" aria-labelledby="r-title" hidden>
+          <div class="flex justify-between items-center gap-2 mb-3">
+            <h3 id="r-title" class="text-sm font-extrabold text-amber-300">📊 KẾT QUẢ TRỰC TIẾP (LIVE)</h3>
+            <span id="r-total" aria-live="polite" class="text-xs bg-emerald-800/80 text-emerald-100 px-2.5 py-0.5 rounded-full font-bold shrink-0"></span>
+          </div>
+          <div id="r-error" class="rounded-xl bg-red-950/60 border border-red-400/50 p-3 mb-3 text-sm" role="alert" hidden>
+            <p>Không tải được kết quả. Kiểm tra mạng rồi bấm thử lại.</p>
+          </div>
+          <div id="r-body">
+            <ul id="r-chips" class="flex flex-wrap gap-1.5 mb-3"></ul>
+            <div class="mb-3">
+              <div class="flex justify-between text-xs font-bold mb-1"><span id="r-lau"></span><span id="r-nuong"></span></div>
+              <div id="r-bar" class="w-full h-2.5 bg-stone-700 rounded-full overflow-hidden flex" role="img">
+                <div class="bg-red-500 h-full"></div><div class="bg-amber-400 h-full"></div>
+              </div>
+              <p id="r-empty" class="text-xs text-stone-300 mt-1" hidden>Chưa có vote</p>
+            </div>
+            <ol id="r-board" class="space-y-2 text-xs"></ol>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <button id="btn-refresh" type="button" class="res-btn">Làm mới</button>
+            <button id="btn-edit" type="button" class="res-btn">Sửa lại lựa chọn của tôi</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
